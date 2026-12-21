@@ -1,4 +1,4 @@
-<!-- VERSION: v4.2 | Base: index_v4.1.html | Updated: 2026-12-21 -->
+<!-- VERSION: v4.2-pink | Base: index_v4.2.html | Updated: 2026-12-21 -->
 
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
@@ -6,6 +6,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#be123c" />
+  <meta name="msapplication-TileColor" content="#be123c" />
   <title>Beauty Salon | Enhancing your natural beauty</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" href="./images/logo.png" />
@@ -46,9 +47,9 @@
     }
   </script>
   <style>
-    body { background-color: #fdfafb; color: #1e293b; }
+    html, body { background-color: #fdfafb; color: #1e293b; }
     .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 241, 242, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
     }
@@ -57,7 +58,7 @@
     }
     .service-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 14px 28px -10px rgba(225, 29, 72, 0.16);
+      box-shadow: 0 14px 28px -10px rgba(225, 29, 72, 0.18);
     }
     .service-card.selected {
       border-color: #e11d48;
@@ -65,8 +66,8 @@
       box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.22), 0 10px 20px -10px rgba(225, 29, 72, 0.18);
     }
     .hero-surface {
-      background: radial-gradient(circle at 90% 15%, rgba(244, 63, 94, 0.12), transparent 45%),
-                  linear-gradient(135deg, #ffffff 0%, #fff8f9 55%, #fff1f2 100%);
+      background: radial-gradient(circle at 90% 15%, rgba(244, 63, 94, 0.14), transparent 45%),
+                  linear-gradient(135deg, #ffffff 0%, #fff8f9 55%, #ffe4e6 100%);
     }
     .services-carousel-track {
       display: flex;
@@ -108,12 +109,12 @@
 <body class="antialiased selection:bg-brand-100 selection:text-brand-900">
 
   <!-- Offline Status Banner -->
-  <div id="offlineBanner" class="hidden bg-amber-500 text-white text-xs font-medium text-center py-2 px-4 sticky top-0 z-50">
+  <div id="offlineBanner" class="hidden bg-rose-700 text-white text-xs font-medium text-center py-2 px-4 sticky top-0 z-50">
     Offline Mode: Weak or no internet connection. Changes are saved locally on your device and will sync automatically once online.
   </div>
 
   <!-- Sticky Navigation -->
-  <header class="glass-nav sticky top-0 z-40 border-b border-rose-100/90">
+  <header class="glass-nav sticky top-0 z-40 border-b border-rose-200/80">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <!-- Logo + Business Tagline side by side -->
       <a href="#" onclick="handleBrandTap(event)" class="flex items-center gap-2.5 min-w-0 select-none">
@@ -129,13 +130,13 @@
             <path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/>
           </svg>
         </div>
-        <span class="text-xs sm:text-sm text-slate-700 font-semibold truncate">Enhancing your natural beauty</span>
+        <span class="text-xs sm:text-sm text-rose-950 font-semibold truncate">Enhancing your natural beauty</span>
       </a>
 
       <!-- Right Actions & Navigation -->
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <button id="installAppBtn" type="button" onclick="triggerInstallApp()"
-          class="hidden items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-3 py-2 rounded-xl transition">
+          class="hidden items-center gap-1.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-medium px-3 py-2 rounded-xl transition">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
           </svg>
@@ -143,17 +144,17 @@
         </button>
 
         <button type="button" onclick="switchView('home')" id="navHomeBtn"
-          class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-brand-50 text-brand-700 transition">
+          class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl bg-brand-100 text-brand-800 transition">
           Book Visit
         </button>
 
         <button type="button" onclick="switchView('customer')" id="navCustomerBtn"
-          class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
+          class="text-xs sm:text-sm font-medium px-3 py-2 rounded-xl text-rose-900/75 hover:bg-rose-100/80 transition">
           My Bookings
         </button>
 
         <button type="button" onclick="switchView('admin')" id="navAdminBtn"
-          class="hidden text-xs sm:text-sm font-medium px-3 py-2 rounded-xl text-slate-600 hover:bg-slate-100 transition">
+          class="hidden text-xs sm:text-sm font-medium px-3 py-2 rounded-xl text-rose-900/75 hover:bg-rose-100/80 transition">
           Admin
         </button>
       </div>
@@ -165,11 +166,11 @@
     <!-- Hero & Salon Info -->
     <section class="pt-6 pb-10 sm:pt-10 sm:pb-12 px-4 sm:px-6">
       <div class="max-w-5xl mx-auto">
-        <div class="hero-surface rounded-3xl border border-rose-100/90 p-6 sm:p-9 shadow-sm relative overflow-hidden">
+        <div class="hero-surface rounded-3xl border border-rose-200/80 p-6 sm:p-9 shadow-sm relative overflow-hidden">
           <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-8 items-center">
             <div class="lg:col-span-7">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 border border-brand-200/70 text-brand-700 text-xs font-medium mb-4">
-                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-100/90 border border-brand-200 text-brand-800 text-xs font-medium mb-4">
+                <span class="w-2 h-2 rounded-full bg-brand-600 animate-pulse"></span>
                 Salon-Friendly Scheduling · Instant QR Pass
               </div>
               <h1 class="font-display text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
@@ -183,13 +184,13 @@
                 <a href="#book" class="inline-flex items-center justify-center bg-brand-600 hover:bg-brand-700 text-white font-display font-semibold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-sm shadow-brand-600/20 transition">
                   Book an Appointment
                 </a>
-                <a href="#services" class="inline-flex items-center justify-center bg-white hover:bg-rose-50/50 text-slate-700 border border-slate-200 font-medium text-xs sm:text-sm px-4 py-3 rounded-xl transition">
+                <a href="#services" class="inline-flex items-center justify-center bg-white hover:bg-brand-50 text-brand-800 border border-rose-200 font-medium text-xs sm:text-sm px-4 py-3 rounded-xl transition">
                   Explore Services & Rates
                 </a>
               </div>
 
               <!-- Salon Metadata Pills -->
-              <div class="mt-6 pt-5 border-t border-rose-100/80 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm">
+              <div class="mt-6 pt-5 border-t border-rose-200/70 grid grid-cols-1 sm:grid-cols-3 gap-3.5 text-sm">
                 <div class="flex items-start gap-2.5">
                   <div class="w-8 h-8 rounded-xl bg-white border border-brand-100 text-brand-700 flex items-center justify-center shrink-0 mt-0.5 shadow-2xs">
                     <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -232,9 +233,9 @@
             <!-- Right Care Highlights Panel -->
             <div class="lg:col-span-5">
               <div class="bg-white/95 rounded-2xl border border-rose-100/90 p-5 shadow-2xs space-y-3.5">
-                <div class="flex items-center justify-between border-b border-rose-50 pb-3">
+                <div class="flex items-center justify-between border-b border-rose-100 pb-3">
                   <span class="font-display font-bold text-slate-900 text-sm">Salon Experience Standards</span>
-                  <span class="text-[11px] font-semibold text-rose-700 bg-rose-50 border border-rose-200/70 px-2.5 py-0.5 rounded-full">Salon Ready</span>
+                  <span class="text-[11px] font-semibold text-brand-700 bg-brand-50 border border-brand-200/70 px-2.5 py-0.5 rounded-full">Salon Ready</span>
                 </div>
                 <div class="flex items-start gap-3">
                   <span class="w-6 h-6 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
@@ -264,7 +265,7 @@
       </div>
     </section>
 
-    <!-- Services Section (4 Cards per Page · Multi-Select · Swipe Right/Left for More) -->
+    <!-- Services Section -->
     <section id="services" class="pb-12 px-4 sm:px-6">
       <div class="max-w-5xl mx-auto">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-4 gap-2">
@@ -278,9 +279,9 @@
         </div>
 
         <!-- Branch Selector Strip -->
-        <div id="branchSelectorCard" class="mb-6 p-4 rounded-2xl bg-white border border-slate-200/90 shadow-2xs">
+        <div id="branchSelectorCard" class="mb-6 p-4 rounded-2xl bg-white border border-rose-100 shadow-2xs">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
-            <label for="branchSelect" class="text-xs font-bold uppercase tracking-wider text-slate-700">
+            <label for="branchSelect" class="text-xs font-bold uppercase tracking-wider text-rose-900">
               Salon Branch
             </label>
             <span id="branchAvailabilityHint" class="text-xs text-slate-500">
@@ -291,13 +292,13 @@
           <select id="branchSelect" onchange="handleBranchSelectionChange(this.value)" class="hidden"></select>
         </div>
 
-        <!-- Horizontal Swipeable Track (each slide holds up to 4 cards in 2x2 grid) -->
+        <!-- Horizontal Swipeable Track -->
         <div id="servicesCarouselTrack" onscroll="handleServicesCarouselScroll()" class="services-carousel-track gap-4"></div>
 
         <!-- Carousel Pagination Controls -->
         <div id="servicesPaginationBar" class="mt-5 flex items-center justify-between gap-3">
           <button type="button" id="servicesPrevBtn" onclick="scrollServicesPage(-1)"
-            class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-slate-700 border border-slate-200 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs transition">
+            class="inline-flex items-center gap-1.5 bg-white hover:bg-brand-50 disabled:opacity-40 disabled:pointer-events-none text-rose-900 border border-rose-200 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs transition">
             ← Previous
           </button>
 
@@ -307,7 +308,7 @@
           </div>
 
           <button type="button" id="servicesNextBtn" onclick="scrollServicesPage(1)"
-            class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 disabled:opacity-40 disabled:pointer-events-none text-brand-700 border border-brand-200 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs transition">
+            class="inline-flex items-center gap-1.5 bg-white hover:bg-brand-50 disabled:opacity-40 disabled:pointer-events-none text-brand-700 border border-brand-200 text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs transition">
             Next →
           </button>
         </div>
@@ -319,7 +320,7 @@
       <div class="max-w-5xl mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           <!-- Left Column: Booking Form -->
-          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-rose-100 shadow-sm p-6 sm:p-8">
             <div class="mb-6">
               <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Step 2 · Client Details</span>
               <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">Book Your Appointment</h2>
@@ -327,11 +328,10 @@
             </div>
 
             <form id="bookingForm" class="space-y-5">
-              <!-- Branch Selection (Shown only when Salon has 2+ branches) -->
               <div id="bookingBranchFieldGroup" class="hidden">
-                <label for="bookingBranch" class="block text-sm font-medium text-slate-700 mb-1.5">Salon Branch <span class="text-rose-500">*</span></label>
+                <label for="bookingBranch" class="block text-sm font-medium text-slate-700 mb-1.5">Salon Branch <span class="text-brand-600">*</span></label>
                 <select id="bookingBranch" name="branch" onchange="handleBranchSelectionChange(this.value)"
-                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition">
+                  class="w-full rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition">
                 </select>
               </div>
 
@@ -339,34 +339,34 @@
               <div>
                 <div class="flex items-center justify-between mb-1.5">
                   <label class="block text-sm font-medium text-slate-700">
-                    Salon Services <span class="text-rose-500">*</span>
+                    Salon Services <span class="text-brand-600">*</span>
                   </label>
                   <div class="flex items-center gap-2">
                     <span id="selectedServicesCountBadge" class="text-[11px] font-semibold text-brand-700 bg-brand-50 px-2 py-0.5 rounded-full">0 selected</span>
-                    <button type="button" id="clearServicesBtn" onclick="clearSelectedServices()" class="hidden text-[11px] font-medium text-slate-500 hover:text-rose-600 underline">
+                    <button type="button" id="clearServicesBtn" onclick="clearSelectedServices()" class="hidden text-[11px] font-medium text-slate-500 hover:text-brand-700 underline">
                       Clear all
                     </button>
                   </div>
                 </div>
                 <div id="multiServiceChecklist"
-                  class="service-scroll-list max-h-56 overflow-y-auto rounded-2xl border border-slate-300 bg-slate-50/50 p-2 space-y-1.5">
+                  class="service-scroll-list max-h-56 overflow-y-auto rounded-2xl border border-rose-200/80 bg-brand-50/30 p-2 space-y-1.5">
                 </div>
                 <p class="text-[11px] text-slate-400 mt-1">Scroll up or down to check one or more services.</p>
                 <input type="hidden" id="service" name="service" value="" />
               </div>
 
-              <!-- Preferred Date & Salon-Friendly Time Selection -->
+              <!-- Preferred Date & Time -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="preferredDate" class="block text-sm font-medium text-slate-700 mb-1.5">Preferred Date <span class="text-rose-500">*</span></label>
+                  <label for="preferredDate" class="block text-sm font-medium text-slate-700 mb-1.5">Preferred Date <span class="text-brand-600">*</span></label>
                   <input type="date" id="preferredDate" name="preferredDate" required
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
+                    class="w-full rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
                 </div>
 
                 <div>
-                  <label for="preferredTime" class="block text-sm font-medium text-slate-700 mb-1.5">Preferred Time <span class="text-rose-500">*</span></label>
+                  <label for="preferredTime" class="block text-sm font-medium text-slate-700 mb-1.5">Preferred Time <span class="text-brand-600">*</span></label>
                   <select id="preferredTime" name="preferredTime" required onchange="handleTimeSelectChange('preferredTime', 'customTimeWrap')"
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition">
+                    class="w-full rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition">
                     <option value="" disabled selected>Select preferred time...</option>
                   </select>
                   <div id="customTimeWrap" class="hidden mt-2">
@@ -380,23 +380,23 @@
 
               <!-- Full Name -->
               <div>
-                <label for="fullName" class="block text-sm font-medium text-slate-700 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
+                <label for="fullName" class="block text-sm font-medium text-slate-700 mb-1.5">Full Name <span class="text-brand-600">*</span></label>
                 <input type="text" id="fullName" name="fullName" placeholder="e.g., Maria Santos" required
-                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
+                  class="w-full rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
               </div>
 
               <!-- Mobile Number & Email -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label for="mobileNumber" class="block text-sm font-medium text-slate-700 mb-1.5">Mobile Number <span class="text-rose-500">*</span></label>
+                  <label for="mobileNumber" class="block text-sm font-medium text-slate-700 mb-1.5">Mobile Number <span class="text-brand-600">*</span></label>
                   <input type="tel" id="mobileNumber" name="mobileNumber" placeholder="0917 123 4567" required
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
+                    class="w-full rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
                 </div>
 
                 <div>
-                  <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email Address <span class="text-rose-500">*</span></label>
+                  <label for="email" class="block text-sm font-medium text-slate-700 mb-1.5">Email Address <span class="text-brand-600">*</span></label>
                   <input type="email" id="email" name="email" placeholder="maria@example.com" required
-                    class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
+                    class="w-full rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition" />
                 </div>
               </div>
 
@@ -404,7 +404,7 @@
               <div>
                 <label for="message" class="block text-sm font-medium text-slate-700 mb-1.5">Message / Style Notes <span class="text-slate-400 font-normal">(Optional)</span></label>
                 <textarea id="message" name="message" rows="3" placeholder="Any hair/skin sensitivity, preferred stylist notes, or style requests..."
-                  class="w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition"></textarea>
+                  class="w-full rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none transition"></textarea>
               </div>
 
               <!-- Submit Button -->
@@ -437,17 +437,15 @@
                 </span>
               </div>
 
-              <!-- Selected Services List -->
               <div>
                 <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Selected Services</p>
                 <div id="summaryServiceList" class="space-y-2 max-h-60 overflow-y-auto service-scroll-list pr-1">
-                  <p class="text-xs text-slate-400 bg-slate-50 rounded-xl p-3 border border-dashed border-slate-200">
+                  <p class="text-xs text-slate-400 bg-brand-50/40 rounded-xl p-3 border border-dashed border-rose-200">
                     None yet — select one or more services above or from the checklist.
                   </p>
                 </div>
               </div>
 
-              <!-- Totals Box -->
               <div class="rounded-2xl bg-brand-50/70 border border-brand-100 p-4 space-y-2">
                 <div class="flex items-center justify-between text-xs text-slate-600">
                   <span>Estimated Duration</span>
@@ -459,8 +457,7 @@
                 </div>
               </div>
 
-              <!-- Schedule Row -->
-              <div class="flex items-center justify-between gap-2 text-xs bg-slate-50 rounded-xl px-3.5 py-2.5 border border-slate-200/70">
+              <div class="flex items-center justify-between gap-2 text-xs bg-brand-50/40 rounded-xl px-3.5 py-2.5 border border-rose-100">
                 <span class="text-slate-500 font-medium">Schedule</span>
                 <span id="summarySlotText" class="font-semibold text-slate-800 text-right">Pick a date & time</span>
               </div>
@@ -478,14 +475,14 @@
   <!-- ==================== VIEW 2: CUSTOMER DASHBOARD ==================== -->
   <section id="viewCustomer" class="hidden py-10 px-4 sm:px-6 min-h-[75vh]">
     <div class="max-w-3xl mx-auto">
-      <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6 sm:p-8">
+      <div class="bg-white rounded-3xl border border-rose-100 shadow-sm p-6 sm:p-8">
         <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Client Portal</span>
         <h2 class="font-display text-2xl font-bold text-slate-900 mt-1">My Appointments & QR Pass</h2>
         <p class="text-sm text-slate-500 mt-1">Enter your Email Address, Mobile Number, or Booking ID to view, reschedule, or cancel your appointment.</p>
 
         <form onsubmit="handleCustomerLookup(event)" class="mt-5 flex flex-col sm:flex-row gap-3">
           <input type="text" id="lookupInput" placeholder="e.g., maria@example.com or 09171234567" required
-            class="flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none" />
+            class="flex-1 rounded-xl border border-rose-200 bg-white px-4 py-3 text-sm text-slate-900 focus:border-brand-600 focus:ring-2 focus:ring-brand-600/20 focus:outline-none" />
           <button type="submit" id="lookupBtn"
             class="bg-brand-600 hover:bg-brand-700 text-white font-medium px-6 py-3 rounded-xl text-sm transition shrink-0">
             Find My Bookings
@@ -501,7 +498,7 @@
   <section id="viewAdmin" class="hidden py-10 px-4 sm:px-6 min-h-[75vh]">
     <div class="max-w-5xl mx-auto">
       <!-- PIN Gate -->
-      <div id="adminPinGate" class="max-w-md mx-auto bg-white rounded-3xl border border-slate-200/90 shadow-sm p-7 text-center">
+      <div id="adminPinGate" class="max-w-md mx-auto bg-white rounded-3xl border border-rose-100 shadow-sm p-7 text-center">
         <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center mx-auto mb-3 font-bold text-lg">
           🔒
         </div>
@@ -509,8 +506,8 @@
         <p class="text-xs text-slate-500 mt-1">Enter your Admin PIN to manage appointments or scan client QR codes.</p>
         <form onsubmit="unlockAdmin(event)" class="mt-5 space-y-3">
           <input type="password" id="adminPinInput" maxlength="6" inputmode="numeric" placeholder="••••" required
-            class="w-full text-center tracking-[0.5em] text-xl font-bold rounded-xl border border-slate-300 px-4 py-3 focus:border-brand-600 focus:outline-none" />
-          <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-3 rounded-xl text-sm transition">
+            class="w-full text-center tracking-[0.5em] text-xl font-bold rounded-xl border border-rose-200 px-4 py-3 focus:border-brand-600 focus:outline-none" />
+          <button type="submit" class="w-full bg-brand-700 hover:bg-brand-800 text-white font-medium py-3 rounded-xl text-sm transition">
             Unlock Admin Dashboard
           </button>
         </form>
@@ -519,14 +516,14 @@
       <!-- Unlocked Admin Dashboard -->
       <div id="adminDashboard" class="hidden space-y-6">
         <!-- Top Controls -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 shadow-sm p-6">
+        <div class="bg-white rounded-3xl border border-rose-100 shadow-sm p-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Salon Operations</span>
               <h2 class="font-display text-2xl font-bold text-slate-900">Bookings & QR Check-In</h2>
-              <div class="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-700">
-                <span class="text-slate-500">🕒 Last synced:</span>
-                <span id="lastSyncIndicator" class="font-semibold text-slate-900">Not synced yet</span>
+              <div class="mt-1.5 inline-flex items-center gap-1.5 rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-medium text-rose-900">
+                <span class="text-brand-600">🕒 Last synced:</span>
+                <span id="lastSyncIndicator" class="font-semibold text-rose-950">Not synced yet</span>
               </div>
             </div>
             <div class="flex flex-wrap gap-2">
@@ -539,56 +536,56 @@
                 💇‍♀️ Manage Services
               </button>
               <button type="button" onclick="openSettingsModal()"
-                class="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
+                class="bg-pink-50 hover:bg-pink-100 text-pink-900 border border-pink-200 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
                 ⚙️ Admin Settings
               </button>
               <button type="button" onclick="manualSyncAdminBookings()" id="syncNowBtn"
-                class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
+                class="bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
                 ↻ Sync now
               </button>
               <button type="button" onclick="window.print()"
-                class="bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
+                class="bg-brand-800 hover:bg-brand-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl transition">
                 🖨 Print Report
               </button>
             </div>
           </div>
 
-          <!-- QR Scanner Box (Split Arrival / Checkout) -->
-          <div id="qrScannerContainer" class="hidden mt-5 p-4 bg-slate-50 rounded-2xl border border-slate-200">
+          <!-- QR Scanner Box -->
+          <div id="qrScannerContainer" class="hidden mt-5 p-4 bg-brand-50/40 rounded-2xl border border-rose-200">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
               <div>
                 <p class="text-sm font-semibold text-slate-800">Point the Camera at the Client's QR Code</p>
                 <p id="qrScannerFeedback" class="text-xs text-slate-500 mt-0.5">2.5s duplicate-scan cooldown active.</p>
               </div>
               <div class="flex items-center gap-2 flex-wrap">
-                <div class="inline-flex rounded-xl bg-white border border-slate-200 p-0.5">
+                <div class="inline-flex rounded-xl bg-white border border-rose-200 p-0.5">
                   <button type="button" id="qrModeArriveBtn" onclick="setQrScanMode('arrive')"
                     class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition">
                     Check-In (Arrival)
                   </button>
                   <button type="button" id="qrModeCompleteBtn" onclick="setQrScanMode('complete')"
-                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-900 hover:bg-brand-50 transition">
                     Complete Visit
                   </button>
                 </div>
-                <button type="button" onclick="stopQrScanner()" class="text-xs text-rose-600 font-medium px-2">Close Scanner</button>
+                <button type="button" onclick="stopQrScanner()" class="text-xs text-brand-700 font-medium px-2">Close Scanner</button>
               </div>
             </div>
             <div id="qrReader" class="max-w-sm mx-auto rounded-xl overflow-hidden"></div>
             <div class="mt-3 flex gap-2 max-w-sm mx-auto">
               <input type="text" id="manualQrInput" placeholder="Or enter Booking ID (e.g. BS-2026-1234)"
-                class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+                class="flex-1 rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs" />
               <button type="button" id="manualQrActionBtn" onclick="processCheckIn(document.getElementById('manualQrInput').value)"
-                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2 rounded-xl transition">
+                class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-medium px-4 py-2 rounded-xl transition">
                 Check-In
               </button>
             </div>
           </div>
 
           <!-- Branch Monitoring Selector -->
-          <div id="adminBranchMonitorBar" class="hidden mt-5 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/90">
+          <div id="adminBranchMonitorBar" class="hidden mt-5 p-3.5 rounded-2xl bg-brand-50/40 border border-rose-200/80">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2.5">
-              <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Monitor Salon Branch</span>
+              <span class="text-xs font-bold uppercase tracking-wider text-rose-900">Monitor Salon Branch</span>
               <span id="adminBranchMonitorHint" class="text-xs text-slate-500">Showing bookings for selected branch</span>
             </div>
             <div id="adminBranchPills" class="flex flex-wrap gap-2"></div>
@@ -597,11 +594,11 @@
           <!-- Search & Filter Controls -->
           <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <input type="text" id="adminSearchInput" oninput="renderAdminTable()" placeholder="Search client name (e.g. Maria), phone, ID..."
-              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
+              class="rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
             <input type="date" id="adminDateFilter" onchange="renderAdminTable()"
-              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
+              class="rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm focus:border-brand-600 focus:outline-none" />
             <select id="adminStatusFilter" onchange="renderAdminTable()"
-              class="rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white focus:border-brand-600 focus:outline-none">
+              class="rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm bg-white focus:border-brand-600 focus:outline-none">
               <option value="ALL">All Statuses</option>
               <option value="Pending">Pending</option>
               <option value="Confirmed">Confirmed</option>
@@ -613,15 +610,15 @@
         </div>
 
         <!-- Printable Report Table -->
-        <div id="printableReport" class="bg-white rounded-3xl border border-slate-200/90 shadow-sm overflow-hidden">
-          <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+        <div id="printableReport" class="bg-white rounded-3xl border border-rose-100 shadow-sm overflow-hidden">
+          <div class="p-5 border-b border-rose-100 flex items-center justify-between">
             <h3 class="font-display font-bold text-slate-900">Beauty Salon — Appointment Schedule</h3>
             <span id="adminCountBadge" class="text-xs font-medium text-slate-500">0 bookings</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-sm">
               <thead>
-                <tr class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+                <tr class="bg-brand-50/70 border-b border-rose-100 text-xs uppercase text-rose-900">
                   <th class="py-3 px-4">Booking ID</th>
                   <th class="py-3 px-4">Client</th>
                   <th class="py-3 px-4">Service</th>
@@ -630,7 +627,7 @@
                   <th class="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody id="adminTableBody" class="divide-y divide-slate-100"></tbody>
+              <tbody id="adminTableBody" class="divide-y divide-rose-50"></tbody>
             </table>
           </div>
         </div>
@@ -639,9 +636,9 @@
   </section>
 
   <!-- ==================== BOOKING CONFIRMATION + QR MODAL ==================== -->
-  <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 text-center">
-      <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto mb-3 border border-emerald-100">
+  <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-rose-100 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-700 flex items-center justify-center mx-auto mb-3 border border-brand-200">
         <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/>
         </svg>
@@ -651,12 +648,12 @@
         Thank you, <span id="confName" class="font-semibold text-slate-800"></span>! Please present this QR code upon arriving at the salon.
       </p>
 
-      <div class="mt-4 flex flex-col items-center justify-center bg-white p-3 rounded-2xl border border-slate-200 w-fit mx-auto">
+      <div class="mt-4 flex flex-col items-center justify-center bg-white p-3 rounded-2xl border border-rose-200 w-fit mx-auto">
         <div id="modalQrCode"></div>
         <span id="confBookingId" class="mt-2 text-xs font-mono font-bold text-brand-700"></span>
       </div>
 
-      <div class="mt-4 bg-slate-50 rounded-2xl p-3.5 text-left text-xs space-y-1.5 border border-slate-200/70">
+      <div class="mt-4 bg-brand-50/50 rounded-2xl p-3.5 text-left text-xs space-y-1.5 border border-rose-100">
         <div class="flex justify-between gap-2">
           <span class="text-slate-500">Service(s):</span>
           <span id="confService" class="font-medium text-slate-900 text-right"></span>
@@ -681,7 +678,7 @@
           Manage Booking
         </button>
         <button type="button" onclick="closeModal()"
-          class="bg-slate-900 hover:bg-slate-800 text-white font-medium py-2.5 rounded-xl transition text-xs">
+          class="bg-brand-700 hover:bg-brand-800 text-white font-medium py-2.5 rounded-xl transition text-xs">
           Done
         </button>
       </div>
@@ -689,23 +686,23 @@
   </div>
 
   <!-- ==================== FULLSCREEN QR LIGHTBOX MODAL ==================== -->
-  <div id="fullscreenQrModal" onclick="closeFullscreenQr()" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-white p-6 text-center select-none">
+  <div id="fullscreenQrModal" onclick="closeFullscreenQr()" class="fixed inset-0 z-[60] hidden flex-col items-center justify-center bg-rose-50/98 p-6 text-center select-none">
     <div class="w-full max-w-md flex items-center justify-between mb-4">
       <span class="text-xs font-semibold uppercase tracking-wider text-brand-700">Client Check-In Pass</span>
-      <button type="button" onclick="closeFullscreenQr()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold px-3.5 py-2 rounded-xl">
+      <button type="button" onclick="closeFullscreenQr()" class="bg-white hover:bg-brand-100 text-brand-800 border border-rose-200 text-xs font-semibold px-3.5 py-2 rounded-xl">
         ✕ Close
       </button>
     </div>
     <p id="fsQrPatientName" class="font-display text-xl font-bold text-slate-900"></p>
     <p id="fsQrServiceInfo" class="text-xs text-slate-500 mt-0.5 mb-5"></p>
-    <div id="fsQrContainer" onclick="event.stopPropagation()" class="p-4 bg-white rounded-3xl border-2 border-slate-200 shadow-lg flex items-center justify-center"></div>
+    <div id="fsQrContainer" onclick="event.stopPropagation()" class="p-4 bg-white rounded-3xl border-2 border-rose-200 shadow-lg flex items-center justify-center"></div>
     <p id="fsQrBookingId" class="mt-4 font-mono text-lg font-bold text-brand-700 tracking-wider"></p>
     <p class="mt-2 text-xs text-slate-400">Tap anywhere outside the QR code to close</p>
   </div>
 
   <!-- ==================== RESCHEDULE MODAL ==================== -->
-  <div id="rescheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
+  <div id="rescheduleModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-rose-100">
       <h3 class="font-display text-xl font-bold text-slate-900">Reschedule Appointment</h3>
       <p class="text-xs text-slate-500 mt-1">Booking ID: <span id="reschedBookingIdLabel" class="font-mono font-semibold text-brand-700"></span></p>
 
@@ -714,12 +711,12 @@
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">New Date</label>
           <input type="date" id="reschedDate" onchange="loadReschedSlots()" required
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm" />
+            class="w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm" />
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">New Preferred Time</label>
           <select id="reschedTime" required onchange="handleTimeSelectChange('reschedTime', 'reschedCustomTimeWrap')"
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm bg-white"></select>
+            class="w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm bg-white"></select>
           <div id="reschedCustomTimeWrap" class="hidden mt-2">
             <label for="reschedCustomTimeInput" class="block text-[11px] font-medium text-brand-700 mb-1">Enter exact time:</label>
             <input type="time" id="reschedCustomTimeInput"
@@ -728,7 +725,7 @@
           </div>
         </div>
         <div class="flex gap-2 pt-2">
-          <button type="button" onclick="closeReschedModal()" class="flex-1 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
+          <button type="button" onclick="closeReschedModal()" class="flex-1 bg-brand-50 text-brand-800 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
           <button type="submit" id="reschedSubmitBtn" class="flex-1 bg-brand-600 text-white py-2.5 rounded-xl text-sm font-medium">Save New Time</button>
         </div>
       </form>
@@ -736,39 +733,36 @@
   </div>
 
   <!-- ==================== ADMIN SECURITY & SALON SETTINGS MODAL ==================== -->
-  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-rose-100 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-700">Security & Store Controls</span>
           <h3 class="font-display text-xl font-bold text-slate-900">Admin Settings</h3>
         </div>
-        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold px-2">✕</button>
+        <button type="button" onclick="closeSettingsModal()" class="text-slate-400 hover:text-brand-700 text-lg font-bold px-2">✕</button>
       </div>
 
-      <!-- Step 1: Unlock Settings -->
       <form id="settingsUnlockForm" onsubmit="verifySettingsAccess(event)" class="hidden mt-5 space-y-4">
-        <div class="p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+        <div class="p-3.5 rounded-2xl bg-brand-50 border border-brand-200 text-xs text-brand-900">
           This section is password-protected. Enter your <strong>Settings Password</strong> to continue.
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Settings Password</label>
           <input type="text" id="settingsUnlockInput" autocomplete="off" placeholder="Enter Settings Password..." required
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
+            class="w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeSettingsModal()" class="flex-1 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
-          <button type="submit" id="settingsUnlockBtn" class="flex-1 bg-slate-900 text-white py-2.5 rounded-xl text-sm font-medium">Unlock Settings</button>
+          <button type="button" onclick="closeSettingsModal()" class="flex-1 bg-brand-50 text-brand-800 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
+          <button type="submit" id="settingsUnlockBtn" class="flex-1 bg-brand-700 text-white py-2.5 rounded-xl text-sm font-medium">Unlock Settings</button>
         </div>
       </form>
 
-      <!-- Step 2: Settings Editor -->
       <form id="settingsEditorForm" onsubmit="saveSecuritySettings(event)" class="hidden mt-5 space-y-5">
         <div id="firstTimeSetupBanner" class="hidden p-3.5 rounded-2xl bg-brand-50 border border-brand-200 text-xs text-brand-900">
           <strong>First-Time Setup:</strong> Create a Settings Password below (entered twice and visible so you can verify accuracy) to protect PIN changes.
         </div>
 
-        <!-- Operating Hours Section -->
         <div class="p-4 rounded-2xl bg-rose-50/60 border border-rose-200 space-y-3">
           <div>
             <p class="text-xs font-bold uppercase tracking-wider text-brand-800">Salon Operating Hours</p>
@@ -777,57 +771,54 @@
           <div>
             <label for="operatingDaysInput" class="block text-xs font-medium text-slate-700 mb-1">Days Open (Display Label)</label>
             <input type="text" id="operatingDaysInput" placeholder="e.g., Mon – Sat"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+              class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
           </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label for="openingTimeInput" class="block text-xs font-medium text-slate-700 mb-1">Opening Time</label>
               <input type="time" id="openingTimeInput" required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+                class="w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
             </div>
             <div>
               <label for="closingTimeInput" class="block text-xs font-medium text-slate-700 mb-1">Closing Time</label>
               <input type="time" id="closingTimeInput" required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+                class="w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
             </div>
           </div>
         </div>
 
-        <!-- Settings Password Section -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-700" id="settingsPassSectionTitle">Set Settings Password</p>
+        <div class="p-4 rounded-2xl bg-brand-50/40 border border-rose-200/80 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-900" id="settingsPassSectionTitle">Set Settings Password</p>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1" id="newSettingsPassLabel">New Settings Password (Visible)</label>
             <input type="text" id="newSettingsPass" autocomplete="off" placeholder="Minimum 4 characters"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
+              class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Confirm Settings Password (Type Again)</label>
             <input type="text" id="confirmSettingsPass" autocomplete="off" placeholder="Re-enter Settings Password"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
+              class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
           </div>
         </div>
 
-        <!-- Admin PIN Section -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
-          <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Change Admin PIN Code</p>
+        <div class="p-4 rounded-2xl bg-brand-50/40 border border-rose-200/80 space-y-3">
+          <p class="text-xs font-bold uppercase tracking-wider text-rose-900">Change Admin PIN Code</p>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">New Admin PIN (4–6 Digits, Visible)</label>
             <input type="text" id="newAdminPinInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="e.g., 5678"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono tracking-widest focus:border-brand-600 focus:outline-none" />
+              class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-mono tracking-widest focus:border-brand-600 focus:outline-none" />
           </div>
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Confirm New Admin PIN (Type Again)</label>
             <input type="text" id="confirmAdminPinInput" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="Re-enter New Admin PIN"
-              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-mono tracking-widest focus:border-brand-600 focus:outline-none" />
+              class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2.5 text-sm font-mono tracking-widest focus:border-brand-600 focus:outline-none" />
           </div>
         </div>
 
-        <!-- Service Lineup Checklist per Branch -->
-        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3.5">
+        <div class="p-4 rounded-2xl bg-brand-50/40 border border-rose-200/80 space-y-3.5">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-slate-700">Offered Services Checklist</p>
+              <p class="text-xs font-bold uppercase tracking-wider text-rose-900">Offered Services Checklist</p>
               <p class="text-[11px] text-slate-500 mt-0.5">Select which treatments are active per branch.</p>
             </div>
             <span id="branchCountBadge" class="text-[11px] font-semibold text-brand-700 bg-brand-50 px-2.5 py-0.5 rounded-full shrink-0">0 branches</span>
@@ -836,7 +827,7 @@
         </div>
 
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeSettingsModal()" class="flex-1 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
+          <button type="button" onclick="closeSettingsModal()" class="flex-1 bg-brand-50 text-brand-800 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
           <button type="submit" id="saveSettingsBtn" class="flex-1 bg-brand-600 hover:bg-brand-700 text-white py-2.5 rounded-xl text-sm font-medium">Save Changes</button>
         </div>
       </form>
@@ -844,22 +835,22 @@
   </div>
 
   <!-- ==================== MANAGE SALON SERVICES MODAL (ADMIN) ==================== -->
-  <div id="manageServicesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] flex flex-col">
-      <div class="flex items-center justify-between pb-4 border-b border-slate-100 shrink-0">
+  <div id="manageServicesModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-7 shadow-2xl border border-rose-100 max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between pb-4 border-b border-rose-100 shrink-0">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-700">Salon Catalog</span>
           <h3 class="font-display text-xl font-bold text-slate-900">Manage Salon Services</h3>
           <p class="text-xs text-slate-500 mt-0.5">Add, edit prices/details, or remove services. Changes sync live to the client booking page.</p>
         </div>
-        <button type="button" onclick="closeManageServicesModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold px-2">✕</button>
+        <button type="button" onclick="closeManageServicesModal()" class="text-slate-400 hover:text-brand-700 text-lg font-bold px-2">✕</button>
       </div>
 
       <div class="overflow-y-auto pr-1 space-y-5 mt-4 flex-1">
-        <form id="serviceEditorForm" onsubmit="submitServiceForm(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <form id="serviceEditorForm" onsubmit="submitServiceForm(event)" class="p-4 rounded-2xl bg-brand-50/40 border border-rose-200 space-y-3">
           <div class="flex items-center justify-between">
             <p id="serviceFormTitle" class="text-xs font-bold uppercase tracking-wider text-brand-700">+ Add New Salon Service</p>
-            <button type="button" id="cancelEditServiceBtn" onclick="resetServiceEditorForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 underline">
+            <button type="button" id="cancelEditServiceBtn" onclick="resetServiceEditorForm()" class="hidden text-xs text-slate-500 hover:text-brand-700 underline">
               Cancel Edit
             </button>
           </div>
@@ -867,26 +858,26 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="sm:col-span-1">
-              <label class="block text-xs font-medium text-slate-700 mb-1">Service Name <span class="text-rose-500">*</span></label>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Service Name <span class="text-brand-600">*</span></label>
               <input type="text" id="srvNameInput" placeholder="e.g., Keratin Blowout" required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+                class="w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Price <span class="text-rose-500">*</span></label>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Price <span class="text-brand-600">*</span></label>
               <input type="text" id="srvPriceInput" placeholder="e.g., ₱1,800" required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+                class="w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Duration <span class="text-rose-500">*</span></label>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Duration <span class="text-brand-600">*</span></label>
               <input type="text" id="srvDurationInput" placeholder="e.g., 90 mins" required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+                class="w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-medium text-slate-700 mb-1">Short Description</label>
             <input type="text" id="srvDescInput" placeholder="Brief explanation shown on the service card..."
-              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+              class="w-full rounded-xl border border-rose-200 bg-white px-3 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
           </div>
 
           <div class="flex justify-end">
@@ -899,7 +890,7 @@
 
         <div>
           <div class="flex items-center justify-between mb-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Active Salon Services</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-900">Active Salon Services</p>
             <span id="manageServicesCount" class="text-xs text-slate-500">0 services</span>
           </div>
           <div id="adminServicesList" class="space-y-2"></div>
@@ -909,19 +900,19 @@
   </div>
 
   <!-- ==================== 5X TAP CONTROL HUB MODAL (ZITRO DIGITAL) ==================== -->
-  <div id="controlHubModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-slate-100">
+  <div id="controlHubModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-rose-100">
       <div class="flex items-center justify-between mb-4">
         <div>
           <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-700">System Access</span>
           <h3 class="font-display text-xl font-bold text-slate-900">Zitro Digital</h3>
         </div>
-        <button type="button" onclick="closeControlHubModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold px-2">✕</button>
+        <button type="button" onclick="closeControlHubModal()" class="text-slate-400 hover:text-brand-700 text-lg font-bold px-2">✕</button>
       </div>
 
       <div class="space-y-3">
         <button type="button" onclick="closeControlHubModal(); switchView('admin');"
-          class="w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/40 transition flex items-start gap-3.5">
+          class="w-full text-left p-4 rounded-2xl border border-rose-200 hover:border-brand-400 hover:bg-brand-50/40 transition flex items-start gap-3.5">
           <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-lg shrink-0">
             ✨
           </div>
@@ -932,14 +923,14 @@
         </button>
 
         <button type="button" onclick="closeControlHubModal(); openMultiBranchModal();"
-          class="w-full text-left p-4 rounded-2xl border border-slate-200 hover:border-brand-400 hover:bg-brand-50/40 transition flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg shrink-0">
+          class="w-full text-left p-4 rounded-2xl border border-rose-200 hover:border-brand-400 hover:bg-brand-50/40 transition flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-brand-50 text-brand-700 flex items-center justify-center text-lg shrink-0">
             🛠️
           </div>
           <div class="flex-1">
             <div class="flex items-center justify-between gap-2">
               <p class="font-display font-bold text-slate-900 text-sm">Zitro Digital</p>
-              <span class="text-[10px] font-semibold uppercase tracking-wider bg-slate-100 text-slate-700 px-2 py-0.5 rounded-full">System</span>
+              <span class="text-[10px] font-semibold uppercase tracking-wider bg-brand-100 text-brand-800 px-2 py-0.5 rounded-full">System</span>
             </div>
             <p class="text-xs text-slate-500 mt-0.5">System configuration (requires access password).</p>
           </div>
@@ -949,8 +940,8 @@
   </div>
 
   <!-- ==================== ZITRO DIGITAL CONFIGURATION MODAL ==================== -->
-  <div id="multiBranchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 max-h-[90vh] overflow-y-auto">
+  <div id="multiBranchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-rose-950/40 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-rose-100 max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between">
         <div>
           <div class="flex items-center gap-2">
@@ -959,29 +950,29 @@
           </div>
           <h3 class="font-display text-xl font-bold text-slate-900 mt-0.5">System Setup</h3>
         </div>
-        <button type="button" onclick="closeMultiBranchModal()" class="text-slate-400 hover:text-slate-600 text-lg font-bold px-2">✕</button>
+        <button type="button" onclick="closeMultiBranchModal()" class="text-slate-400 hover:text-brand-700 text-lg font-bold px-2">✕</button>
       </div>
 
       <form id="multiBranchUnlockForm" onsubmit="verifyMultiBranchAccess(event)" class="mt-5 space-y-4">
-        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-700">
+        <div class="p-3.5 rounded-2xl bg-brand-50/60 border border-rose-200 text-xs text-rose-950">
           <strong>Authorized Access Only:</strong> Enter the <strong>Zitro Digital Access Password</strong> to manage system settings.
         </div>
         <div>
           <label class="block text-xs font-medium text-slate-700 mb-1">Access Password</label>
           <input type="password" id="multiBranchPassInput" autocomplete="off" placeholder="Enter Access Password..." required
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
+            class="w-full rounded-xl border border-rose-200 px-3.5 py-2.5 text-sm font-mono focus:border-brand-600 focus:outline-none" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeMultiBranchModal()" class="flex-1 bg-slate-100 text-slate-700 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
-          <button type="submit" id="multiBranchUnlockBtn" class="flex-1 bg-slate-900 hover:bg-slate-800 text-white py-2.5 rounded-xl text-sm font-medium">Verify & Unlock</button>
+          <button type="button" onclick="closeMultiBranchModal()" class="flex-1 bg-brand-50 text-brand-800 py-2.5 rounded-xl text-sm font-medium">Cancel</button>
+          <button type="submit" id="multiBranchUnlockBtn" class="flex-1 bg-brand-700 hover:bg-brand-800 text-white py-2.5 rounded-xl text-sm font-medium">Verify & Unlock</button>
         </div>
       </form>
 
       <div id="multiBranchEditorPanel" class="hidden mt-5 space-y-4">
-        <form onsubmit="submitBranchForm(event)" class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+        <form onsubmit="submitBranchForm(event)" class="p-4 rounded-2xl bg-brand-50/40 border border-rose-200 space-y-3">
           <div class="flex items-center justify-between">
             <p id="branchFormModeTitle" class="text-xs font-bold uppercase tracking-wider text-brand-700">+ Add Salon Branch</p>
-            <button type="button" id="cancelEditBranchBtn" onclick="resetBranchForm()" class="hidden text-xs text-slate-500 hover:text-slate-800 underline">
+            <button type="button" id="cancelEditBranchBtn" onclick="resetBranchForm()" class="hidden text-xs text-slate-500 hover:text-brand-700 underline">
               Cancel Edit
             </button>
           </div>
@@ -989,14 +980,14 @@
 
           <div class="space-y-2.5">
             <div>
-              <label class="block text-xs font-medium text-slate-700 mb-1">Branch Name <span class="text-rose-500">*</span></label>
+              <label class="block text-xs font-medium text-slate-700 mb-1">Branch Name <span class="text-brand-600">*</span></label>
               <input type="text" id="mbNameInput" placeholder="e.g., Antipolo Branch" required
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+                class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-700 mb-1">Branch Address / Landmark</label>
               <input type="text" id="mbAddressInput" placeholder="e.g., 2F Sumulong Hwy, Mayamot, Antipolo"
-                class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
+                class="w-full rounded-xl border border-rose-200 bg-white px-3.5 py-2 text-xs text-slate-900 focus:border-brand-600 focus:outline-none" />
             </div>
           </div>
 
@@ -1010,14 +1001,14 @@
 
         <div>
           <div class="flex items-center justify-between mb-2">
-            <p class="text-xs font-bold uppercase tracking-wider text-slate-600">Configured Salon Branches</p>
+            <p class="text-xs font-bold uppercase tracking-wider text-rose-900">Configured Salon Branches</p>
             <span id="mbListCountLabel" class="text-xs text-slate-500">1 branch</span>
           </div>
           <div id="multiBranchCrudList" class="space-y-2.5"></div>
         </div>
 
         <div class="pt-2 flex justify-end">
-          <button type="button" onclick="closeMultiBranchModal()" class="bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium px-5 py-2.5 rounded-xl">
+          <button type="button" onclick="closeMultiBranchModal()" class="bg-brand-700 hover:bg-brand-800 text-white text-xs font-medium px-5 py-2.5 rounded-xl">
             Done
           </button>
         </div>
@@ -1026,13 +1017,13 @@
   </div>
 
   <!-- Footer -->
-  <footer class="border-t border-rose-100/90 bg-white py-8 px-4 sm:px-6 text-center text-xs text-slate-500">
-    <p id="footerOperatingHours" class="font-medium text-slate-700">Beauty Salon · Mon – Sat, 9:00 AM – 6:00 PM</p>
+  <footer class="border-t border-rose-200/80 bg-brand-50/40 py-8 px-4 sm:px-6 text-center text-xs text-slate-500">
+    <p id="footerOperatingHours" class="font-medium text-rose-950">Beauty Salon · Mon – Sat, 9:00 AM – 6:00 PM</p>
     <p class="mt-1">Questions? Call or text 0917-123-4567</p>
   </footer>
 
   <script>
-    const APP_VERSION = "v4.2";
+    const APP_VERSION = "v4.2-pink";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtKllJmiIrdDkAx6DejyjU_21-YTnW8thuNN7XF0O_ihXsgSiWpYJvbVo2hT0GDkSwOQ/exec";
     const CUSTOM_TIME_VALUE = "__CUSTOM__";
     const QR_COOLDOWN_MS = 2500;
@@ -1072,10 +1063,10 @@
       if (arriveBtn && completeBtn) {
         if (qrScanMode === "arrive") {
           arriveBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition";
-          completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition";
+          completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-900 hover:bg-brand-50 transition";
         } else {
-          completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition";
-          arriveBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition";
+          completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-800 text-white transition";
+          arriveBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-rose-900 hover:bg-brand-50 transition";
         }
       }
       if (manualBtn) {
@@ -1206,7 +1197,6 @@
       return `${y}-${m}-${d}`;
     }
 
-    // ==================== MULTI-SERVICE PARSING HELPERS ====================
     function parsePriceNumber(priceStr) {
       const cleaned = String(priceStr || "").replace(/[^0-9.]/g, "");
       const num = parseFloat(cleaned);
@@ -1282,7 +1272,6 @@
       }
     }
 
-    // ==================== PWA & OFFLINE SUPPORT ====================
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -1343,7 +1332,6 @@
       return GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT");
     }
 
-    // ==================== NAVIGATION ====================
     function switchView(view) {
       document.getElementById("viewHome").classList.add("hidden");
       document.getElementById("viewCustomer").classList.add("hidden");
@@ -1351,19 +1339,19 @@
 
       ["navHomeBtn", "navCustomerBtn", "navAdminBtn"].forEach(id => {
         const el = document.getElementById(id);
-        el.classList.remove("bg-brand-50", "text-brand-700");
-        el.classList.add("text-slate-600");
+        el.classList.remove("bg-brand-100", "text-brand-800");
+        el.classList.add("text-rose-900/75");
       });
 
       if (view === "home") {
         document.getElementById("viewHome").classList.remove("hidden");
-        document.getElementById("navHomeBtn").classList.add("bg-brand-50", "text-brand-700");
+        document.getElementById("navHomeBtn").classList.add("bg-brand-100", "text-brand-800");
         if (typeof renderSalonServicesUI === "function") {
           renderSalonServicesUI();
         }
       } else if (view === "customer") {
         document.getElementById("viewCustomer").classList.remove("hidden");
-        document.getElementById("navCustomerBtn").classList.add("bg-brand-50", "text-brand-700");
+        document.getElementById("navCustomerBtn").classList.add("bg-brand-100", "text-brand-800");
         const savedQuery = localStorage.getItem(BS_KEYS.lastLookup);
         if (savedQuery && !document.getElementById("lookupInput").value) {
           document.getElementById("lookupInput").value = savedQuery;
@@ -1373,7 +1361,7 @@
         document.getElementById("viewAdmin").classList.remove("hidden");
         if (adminPinSession || isAdminDeviceUnlocked) {
           document.getElementById("navAdminBtn").classList.remove("hidden");
-          document.getElementById("navAdminBtn").classList.add("bg-brand-50", "text-brand-700");
+          document.getElementById("navAdminBtn").classList.add("bg-brand-100", "text-brand-800");
         } else {
           document.getElementById("navAdminBtn").classList.add("hidden");
         }
@@ -1385,7 +1373,6 @@
       }
     }
 
-    // ==================== SALON-FRIENDLY TIME OPTIONS ====================
     const dateInput = document.getElementById("preferredDate");
     const today = getLocalTodayIso();
     dateInput.setAttribute("min", today);
@@ -1529,7 +1516,7 @@
               class="text-left px-3.5 py-2.5 rounded-xl border text-xs transition ${
                 active
                   ? "bg-brand-600 text-white border-brand-600 shadow-xs"
-                  : "bg-slate-50 hover:bg-brand-50/60 text-slate-700 border-slate-200"
+                  : "bg-brand-50/40 hover:bg-brand-50 text-rose-950 border-rose-200"
               }">
               <div class="font-display font-semibold">${escapeHtml(br.name)}</div>
               ${br.address ? `<div class="text-[11px] mt-0.5 ${active ? "text-brand-100" : "text-slate-500"}">${escapeHtml(br.address)}</div>` : ""}
@@ -1582,21 +1569,21 @@
       listEl.innerHTML = salonBranchesList.map(br => {
         const allowed = branchServiceMap[br.branchId] || [];
         return `
-          <div class="p-3 rounded-xl bg-white border border-slate-200 space-y-2.5">
+          <div class="p-3 rounded-xl bg-white border border-rose-200 space-y-2.5">
             <div>
               <p class="text-xs font-bold text-slate-900">${escapeHtml(br.name)}</p>
               ${br.address ? `<p class="text-[11px] text-slate-500">${escapeHtml(br.address)}</p>` : ""}
             </div>
-            <div class="pt-2 border-t border-slate-100">
+            <div class="pt-2 border-t border-rose-100">
               <p class="text-[11px] font-semibold text-slate-600 mb-1.5">Offered Services Checklist:</p>
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 ${salonServicesList.map(srv => {
                   const checked = allowed.includes(srv.serviceId);
                   return `
-                    <label class="flex items-center gap-2 text-xs text-slate-700 bg-slate-50 px-2.5 py-1.5 rounded-lg cursor-pointer">
+                    <label class="flex items-center gap-2 text-xs text-slate-700 bg-brand-50/40 px-2.5 py-1.5 rounded-lg cursor-pointer">
                       <input type="checkbox" ${checked ? "checked" : ""}
                         onchange="toggleBranchService('${escapeHtml(br.branchId)}', '${escapeHtml(srv.serviceId)}', this.checked)"
-                        class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" />
+                        class="rounded border-rose-300 text-brand-600 focus:ring-brand-500" />
                       <span class="truncate">${escapeHtml(srv.name)}</span>
                     </label>
                   `;
@@ -1744,17 +1731,17 @@
       if (!listEl) return;
 
       listEl.innerHTML = salonBranchesList.map((br, idx) => `
-        <div class="p-3.5 rounded-2xl bg-white border border-slate-200 flex items-start justify-between gap-3">
+        <div class="p-3.5 rounded-2xl bg-white border border-rose-200 flex items-start justify-between gap-3">
           <div class="min-w-0">
             <div class="flex items-center gap-2">
               <span class="font-display font-bold text-slate-900 text-sm">${escapeHtml(br.name)}</span>
-              ${idx === 0 ? `<span class="text-[10px] font-semibold bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">Primary</span>` : ""}
+              ${idx === 0 ? `<span class="text-[10px] font-semibold bg-brand-50 text-brand-700 px-2 py-0.5 rounded-full">Primary</span>` : ""}
             </div>
             <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(br.address || "No address specified")}</p>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="startEditBranch('${escapeHtml(br.branchId)}')"
-              class="bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
+              class="bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
               ✏️ Edit
             </button>
             ${salonBranchesList.length > 1 ? `
@@ -1960,12 +1947,12 @@
             <label class="flex items-center justify-between gap-3 p-2.5 rounded-xl border cursor-pointer transition select-none ${
               isChecked
                 ? "bg-brand-50/90 border-brand-400 shadow-2xs"
-                : "bg-white border-slate-200 hover:border-brand-200 hover:bg-rose-50/40"
+                : "bg-white border-rose-100 hover:border-brand-200 hover:bg-rose-50/40"
             }">
               <div class="flex items-center gap-2.5 min-w-0">
                 <input type="checkbox" data-service-val="${escapeHtml(val)}" ${isChecked ? "checked" : ""}
                   onchange="toggleServiceSelection(this.getAttribute('data-service-val'), this.checked)"
-                  class="w-4 h-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 shrink-0" />
+                  class="w-4 h-4 rounded border-rose-300 text-brand-600 focus:ring-brand-500 shrink-0" />
                 <div class="min-w-0">
                   <p class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(srv.name)}</p>
                   <p class="text-[11px] text-slate-500">⏱ ${escapeHtml(srv.duration)}</p>
@@ -1991,7 +1978,7 @@
             return `
               <button type="button" data-service-val="${escapeHtml(optionVal)}"
                 onclick="toggleServiceByAttr(this)"
-                class="service-card ${isSelected ? "selected" : ""} text-left bg-white p-5 rounded-2xl border border-slate-200/90 flex flex-col justify-between group focus:outline-none">
+                class="service-card ${isSelected ? "selected" : ""} text-left bg-white p-5 rounded-2xl border border-rose-100 flex flex-col justify-between group focus:outline-none">
                 <div>
                   <div class="flex items-start justify-between gap-3">
                     <h3 class="font-display font-semibold text-slate-900 text-lg group-hover:text-brand-700 transition">${escapeHtml(srv.name)}</h3>
@@ -2001,9 +1988,9 @@
                     ${escapeHtml(srv.description || "Signature beauty care tailored to your style and comfort.")}
                   </p>
                 </div>
-                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div class="mt-4 pt-3 border-t border-rose-100 flex items-center justify-between text-xs text-slate-500">
                   <span class="font-medium">⏱ ${escapeHtml(srv.duration)}</span>
-                  <span class="service-card-cta ${isSelected ? "text-emerald-700 font-bold" : "text-brand-600 font-medium group-hover:translate-x-0.5 transition-transform"}">${isSelected ? "✓ Selected" : "+ Add Service"}</span>
+                  <span class="service-card-cta ${isSelected ? "text-brand-800 font-bold" : "text-brand-600 font-medium group-hover:translate-x-0.5 transition-transform"}">${isSelected ? "✓ Selected" : "+ Add Service"}</span>
                 </div>
               </button>
             `;
@@ -2020,7 +2007,7 @@
         paginationBar.classList.remove("hidden");
         dotsEl.innerHTML = pages.map((_, idx) => `
           <button type="button" onclick="goToServicesPage(${idx})" aria-label="Page ${idx + 1}"
-            class="h-2 rounded-full transition-all ${idx === currentServicesPage ? "w-6 bg-brand-600" : "w-2 bg-slate-300 hover:bg-slate-400"}"></button>
+            class="h-2 rounded-full transition-all ${idx === currentServicesPage ? "w-6 bg-brand-600" : "w-2 bg-rose-200 hover:bg-rose-300"}"></button>
         `).join("");
         pageLabel.textContent = `Page ${currentServicesPage + 1} of ${totalPages}`;
         document.getElementById("servicesPrevBtn").disabled = currentServicesPage === 0;
@@ -2062,7 +2049,7 @@
       const pageLabel = document.getElementById("servicesPageLabel");
       if (dotsEl) {
         Array.from(dotsEl.children).forEach((dot, idx) => {
-          dot.className = `h-2 rounded-full transition-all ${idx === currentServicesPage ? "w-6 bg-brand-600" : "w-2 bg-slate-300 hover:bg-slate-400"}`;
+          dot.className = `h-2 rounded-full transition-all ${idx === currentServicesPage ? "w-6 bg-brand-600" : "w-2 bg-rose-200 hover:bg-rose-300"}`;
         });
       }
       if (pageLabel) {
@@ -2107,7 +2094,6 @@
       }
     }
 
-    // ==================== ADMIN MANAGE SERVICES MODAL ====================
     function openManageServicesModal() {
       resetServiceEditorForm();
       renderAdminServicesList();
@@ -2158,7 +2144,7 @@
       }
 
       listEl.innerHTML = salonServicesList.map(srv => `
-        <div class="p-3.5 rounded-2xl border border-slate-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="p-3.5 rounded-2xl border border-rose-200 bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="min-w-0">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="font-display font-bold text-slate-900 text-sm">${escapeHtml(srv.name)}</span>
@@ -2169,7 +2155,7 @@
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button type="button" onclick="startEditService('${escapeHtml(srv.serviceId)}')"
-              class="bg-slate-100 hover:bg-brand-50 text-slate-700 hover:text-brand-700 text-xs font-medium px-3 py-1.5 rounded-lg transition">
+              class="bg-brand-50 hover:bg-brand-100 text-brand-800 text-xs font-medium px-3 py-1.5 rounded-lg transition">
               ✏️ Edit
             </button>
             <button type="button" onclick="deleteSalonService('${escapeHtml(srv.serviceId)}', '${escapeHtml(srv.name).replace(/'/g, "\\'")}')"
@@ -2249,7 +2235,6 @@
       }
     }
 
-    // ==================== MULTI-SERVICE SELECTION & LIVE SUMMARY ====================
     function toggleServiceSelection(serviceValue, shouldSelect) {
       if (!serviceValue) return;
       const idx = selectedServiceValues.indexOf(serviceValue);
@@ -2281,7 +2266,7 @@
         if (cta) {
           cta.textContent = match ? "✓ Selected" : "+ Add Service";
           cta.className = match
-            ? "service-card-cta text-emerald-700 font-bold"
+            ? "service-card-cta text-brand-800 font-bold"
             : "service-card-cta text-brand-600 font-medium group-hover:translate-x-0.5 transition-transform";
         }
       });
@@ -2295,7 +2280,7 @@
           label.className = `flex items-center justify-between gap-3 p-2.5 rounded-xl border cursor-pointer transition select-none ${
             isChecked
               ? "bg-brand-50/90 border-brand-400 shadow-2xs"
-              : "bg-white border-slate-200 hover:border-brand-200 hover:bg-rose-50/40"
+              : "bg-white border-rose-100 hover:border-brand-200 hover:bg-rose-50/40"
           }`;
         }
       });
@@ -2340,7 +2325,7 @@
       if (listEl) {
         if (selectedObjs.length === 0) {
           listEl.innerHTML = `
-            <p class="text-xs text-slate-400 bg-slate-50 rounded-xl p-3 border border-dashed border-slate-200">
+            <p class="text-xs text-slate-400 bg-brand-50/40 rounded-xl p-3 border border-dashed border-rose-200">
               None yet — select one or more services above or from the checklist.
             </p>
           `;
@@ -2350,7 +2335,7 @@
             totalAmount += parsePriceNumber(srv.price);
             totalMins += parseDurationMinutes(srv.duration);
             return `
-              <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+              <div class="flex items-start justify-between gap-2 p-2.5 rounded-xl bg-brand-50/40 border border-rose-200/80 text-xs">
                 <div class="min-w-0">
                   <p class="font-semibold text-slate-900 truncate">${escapeHtml(srv.name)}</p>
                   <p class="text-[11px] text-slate-500 mt-0.5">⏱ ${escapeHtml(srv.duration)}</p>
@@ -2360,7 +2345,7 @@
                   <button type="button" data-service-val="${escapeHtml(val)}"
                     onclick="toggleServiceSelection(this.getAttribute('data-service-val'), false)"
                     title="Remove service"
-                    class="w-5 h-5 rounded-md bg-white hover:bg-rose-100 text-slate-400 hover:text-rose-600 border border-slate-200 flex items-center justify-center text-[10px] font-bold transition">
+                    class="w-5 h-5 rounded-md bg-white hover:bg-rose-100 text-slate-400 hover:text-rose-600 border border-rose-200 flex items-center justify-center text-[10px] font-bold transition">
                     ✕
                   </button>
                 </div>
@@ -2381,7 +2366,6 @@
       }
     }
 
-    // ==================== BOOKING SUBMISSION ====================
     document.getElementById("bookingForm").addEventListener("submit", async function(e) {
       e.preventDefault();
 
@@ -2491,7 +2475,7 @@
         text: booking.bookingId,
         width: 140,
         height: 140,
-        colorDark: "#0f172a",
+        colorDark: "#be123c",
         colorLight: "#ffffff"
       });
 
@@ -2513,7 +2497,6 @@
       localStorage.setItem(BS_KEYS.myBookings, JSON.stringify(filtered));
     }
 
-    // ==================== CUSTOMER DASHBOARD ====================
     function handleCustomerLookup(e) {
       e.preventDefault();
       const query = document.getElementById("lookupInput").value.trim();
@@ -2541,34 +2524,34 @@
       }
 
       if (!bookings.length) {
-        listEl.innerHTML = `<div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-sm text-slate-600">No appointments found for <strong>${escapeHtml(query)}</strong>.</div>`;
+        listEl.innerHTML = `<div class="p-5 rounded-2xl bg-brand-50/40 border border-rose-200 text-sm text-slate-600">No appointments found for <strong>${escapeHtml(query)}</strong>.</div>`;
         return;
       }
 
       listEl.innerHTML = bookings.map((b, idx) => {
         const isLocked = b.status === "Checked-In" || b.status === "Completed" || b.status === "Cancelled";
         const badgeColor = b.status === "Cancelled"
-          ? "bg-rose-50 text-rose-700 border-rose-200"
+          ? "bg-rose-100 text-rose-800 border-rose-300"
           : b.status === "Completed"
-          ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+          ? "bg-pink-100 text-pink-900 border-pink-300"
           : b.status === "Checked-In"
-          ? "bg-sky-50 text-sky-700 border-sky-200"
+          ? "bg-brand-100 text-brand-800 border-brand-300"
           : b.status === "Confirmed"
           ? "bg-brand-50 text-brand-700 border-brand-200"
-          : "bg-amber-50 text-amber-700 border-amber-200";
+          : "bg-rose-50 text-rose-700 border-rose-200";
 
         return `
-          <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row justify-between gap-4">
+          <div class="p-5 rounded-2xl border border-rose-200/80 bg-brand-50/30 flex flex-col sm:flex-row justify-between gap-4">
             <div class="space-y-1.5">
               <div class="flex items-center gap-2 flex-wrap">
-                <span class="font-mono text-xs font-bold text-brand-700 bg-white px-2.5 py-1 rounded-lg border border-slate-200">${escapeHtml(b.bookingId)}</span>
+                <span class="font-mono text-xs font-bold text-brand-700 bg-white px-2.5 py-1 rounded-lg border border-rose-200">${escapeHtml(b.bookingId)}</span>
                 <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full border ${badgeColor}">${escapeHtml(b.status)}</span>
               </div>
               <h3 class="font-display font-bold text-slate-900 text-base">${escapeHtml(b.service)}</h3>
               <p class="text-sm text-slate-700">📅 <strong>${escapeHtml(formatRegularDate(b.preferredDate))}</strong> · ⏰ <strong>${escapeHtml(formatRegularTime(b.preferredTime))}</strong></p>
               <p class="text-xs text-slate-500">Client: ${escapeHtml(b.fullName)} (${escapeHtml(b.mobileNumber)})</p>
-              ${b.checkedInAt ? `<p class="text-xs text-sky-700">Checked-In: <strong>${escapeHtml(b.checkedInAt)}</strong></p>` : ""}
-              ${b.completedAt ? `<p class="text-xs text-emerald-700">Completed: <strong>${escapeHtml(b.completedAt)}</strong></p>` : ""}
+              ${b.checkedInAt ? `<p class="text-xs text-brand-700">Checked-In: <strong>${escapeHtml(b.checkedInAt)}</strong></p>` : ""}
+              ${b.completedAt ? `<p class="text-xs text-pink-800">Completed: <strong>${escapeHtml(b.completedAt)}</strong></p>` : ""}
 
               ${!isLocked ? `
                 <div class="pt-2 flex flex-wrap gap-2">
@@ -2577,7 +2560,7 @@
                     Reschedule
                   </button>
                   <button type="button" onclick="cancelCustomerBooking('${escapeHtml(b.bookingId)}')"
-                    class="bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-xs font-medium px-3.5 py-2 rounded-xl transition">
+                    class="bg-white hover:bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium px-3.5 py-2 rounded-xl transition">
                     Cancel Appointment
                   </button>
                 </div>
@@ -2587,7 +2570,7 @@
             <button type="button"
               onclick="openFullscreenQr('${escapeHtml(b.bookingId)}', '${escapeHtml(b.fullName)}', '${escapeHtml(b.service)} · ${escapeHtml(formatRegularDate(b.preferredDate))} ${escapeHtml(formatRegularTime(b.preferredTime))}')"
               title="Tap to enlarge QR code"
-              class="flex flex-col items-center justify-center bg-white hover:bg-brand-50/50 active:scale-95 p-3 rounded-2xl border border-slate-200 hover:border-brand-300 transition shrink-0 self-start cursor-pointer">
+              class="flex flex-col items-center justify-center bg-white hover:bg-brand-50/50 active:scale-95 p-3 rounded-2xl border border-rose-200 hover:border-brand-300 transition shrink-0 self-start cursor-pointer">
               <div id="cust-qr-${idx}"></div>
               <span class="text-[10px] text-brand-700 mt-1.5 font-semibold">🔍 Tap to Enlarge QR</span>
             </button>
@@ -2602,7 +2585,7 @@
             text: b.bookingId,
             width: 96,
             height: 96,
-            colorDark: "#0f172a",
+            colorDark: "#be123c",
             colorLight: "#ffffff"
           });
         }
@@ -2694,7 +2677,6 @@
       }
     }
 
-    // ==================== STAFF / ADMIN DASHBOARD & QR SCANNER ====================
     function unlockAdmin(e) {
       e.preventDefault();
       const pin = document.getElementById("adminPinInput").value.trim();
@@ -2734,7 +2716,7 @@
           localStorage.setItem(BS_KEYS.adminUnlocked, "true");
           const adminNavBtn = document.getElementById("navAdminBtn");
           adminNavBtn.classList.remove("hidden");
-          adminNavBtn.classList.add("bg-brand-50", "text-brand-700");
+          adminNavBtn.classList.add("bg-brand-100", "text-brand-800");
           document.getElementById("adminPinGate").classList.add("hidden");
           document.getElementById("adminDashboard").classList.remove("hidden");
         }
@@ -2790,11 +2772,11 @@
             class="px-3.5 py-2 rounded-xl border text-xs font-medium transition flex items-center gap-2 ${
               isSelected
                 ? "bg-brand-600 text-white border-brand-600 shadow-xs"
-                : "bg-white hover:bg-brand-50/70 text-slate-700 border-slate-200"
+                : "bg-white hover:bg-brand-50/70 text-rose-950 border-rose-200"
             }">
             <span class="font-display font-semibold">${escapeHtml(br.name)}</span>
             <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold ${
-              isSelected ? "bg-brand-500 text-white" : "bg-slate-100 text-slate-600"
+              isSelected ? "bg-brand-500 text-white" : "bg-brand-50 text-brand-700"
             }">${branchCount}</span>
           </button>
         `;
@@ -2854,7 +2836,7 @@
       tbody.innerHTML = sorted.map(b => {
         const canDelete = b.status === "Completed" || b.status === "Cancelled";
         return `
-        <tr class="hover:bg-slate-50/80">
+        <tr class="hover:bg-brand-50/40">
           <td class="py-3 px-4 font-mono text-xs font-semibold text-brand-700">${escapeHtml(b.bookingId)}</td>
           <td class="py-3 px-4">
             <div class="font-medium text-slate-900">${escapeHtml(b.fullName)}</div>
@@ -2864,12 +2846,12 @@
           <td class="py-3 px-4 text-xs">
             <div class="font-medium text-slate-900">${escapeHtml(formatRegularDate(b.preferredDate))}</div>
             <div class="text-slate-500">${escapeHtml(formatRegularTime(b.preferredTime))}</div>
-            ${b.checkedInAt ? `<div class="text-[11px] text-sky-700">In: ${escapeHtml(b.checkedInAt)}</div>` : ""}
-            ${b.completedAt ? `<div class="text-[11px] text-emerald-700">Out: ${escapeHtml(b.completedAt)}</div>` : ""}
+            ${b.checkedInAt ? `<div class="text-[11px] text-brand-700">In: ${escapeHtml(b.checkedInAt)}</div>` : ""}
+            ${b.completedAt ? `<div class="text-[11px] text-pink-800">Out: ${escapeHtml(b.completedAt)}</div>` : ""}
           </td>
           <td class="py-3 px-4">
             <select onchange="updateBookingStatus('${escapeHtml(b.bookingId)}', this.value)"
-              class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
+              class="rounded-lg border border-rose-200 bg-white px-2.5 py-1.5 text-xs font-medium">
               ${CANONICAL_STATUSES.map(st =>
                 `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`
               ).join("")}
@@ -2881,7 +2863,7 @@
                 class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-medium px-2.5 py-1.5 rounded-lg transition">
                 🗑 Delete
               </button>
-            ` : `<span class="text-[11px] text-slate-300">—</span>`}
+            ` : `<span class="text-[11px] text-rose-200">—</span>`}
           </td>
         </tr>
       `}).join("");
@@ -2924,7 +2906,7 @@
         text: bookingId,
         width: Math.max(qrSize, 220),
         height: Math.max(qrSize, 220),
-        colorDark: "#0f172a",
+        colorDark: "#be123c",
         colorLight: "#ffffff"
       });
 
@@ -2962,7 +2944,6 @@
       }
     }
 
-    // ==================== QR CODE SCANNER ====================
     function toggleQrScanner() {
       const container = document.getElementById("qrScannerContainer");
       if (!container.classList.contains("hidden")) {
@@ -3076,7 +3057,6 @@
       }
     }
 
-    // ==================== MANUAL SYNC & LAST SYNCED INDICATOR ====================
     let lastSyncedAtIso = localStorage.getItem(BS_KEYS.lastSyncedIso) || "";
 
     function formatLastSyncedLabel(isoStr) {
@@ -3127,7 +3107,6 @@
       }
     }
 
-    // ==================== ADMIN SECURITY & OPERATING HOURS SETTINGS ====================
     function openSettingsModal() {
       renderSettingsBranchesEditor();
       const hrs = getOperatingHours();
@@ -3319,7 +3298,6 @@
       }
     }
 
-    // ==================== REGULAR DATE & TIME FORMATTERS ====================
     function normalizeIsoDate(raw) {
       const s = String(raw || "").replace(/^'/, "").trim();
       if (!s) return "";
