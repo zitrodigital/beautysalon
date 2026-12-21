@@ -252,7 +252,7 @@
                   <span class="w-6 h-6 rounded-lg bg-brand-50 text-brand-700 flex items-center justify-center text-xs font-bold shrink-0">✓</span>
                   <div>
                     <p class="text-xs font-semibold text-slate-800">Instant Digital QR Pass</p>
-                    <p class="text-[11px] text-slate-500 mt-0.5">Show your QR code at reception for fast check-in and easy rescheduling.</p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">Show your QR code at reception for arrival check-in, checkout, and easy rescheduling.</p>
                   </div>
                 </div>
               </div>
@@ -551,18 +551,33 @@
             </div>
           </div>
 
-          <!-- QR Scanner Box -->
+          <!-- QR Scanner Box (Split Arrival / Checkout) -->
           <div id="qrScannerContainer" class="hidden mt-5 p-4 bg-slate-50 rounded-2xl border border-slate-200">
-            <div class="flex items-center justify-between mb-2">
-              <p class="text-sm font-semibold text-slate-800">Point the Camera at the Client's QR Code</p>
-              <button type="button" onclick="stopQrScanner()" class="text-xs text-rose-600 font-medium">Close Scanner</button>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <div>
+                <p class="text-sm font-semibold text-slate-800">Point the Camera at the Client's QR Code</p>
+                <p id="qrScannerFeedback" class="text-xs text-slate-500 mt-0.5">2.5s duplicate-scan cooldown active.</p>
+              </div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <div class="inline-flex rounded-xl bg-white border border-slate-200 p-0.5">
+                  <button type="button" id="qrModeArriveBtn" onclick="setQrScanMode('arrive')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition">
+                    Check-In (Arrival)
+                  </button>
+                  <button type="button" id="qrModeCompleteBtn" onclick="setQrScanMode('complete')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition">
+                    Complete Visit
+                  </button>
+                </div>
+                <button type="button" onclick="stopQrScanner()" class="text-xs text-rose-600 font-medium px-2">Close Scanner</button>
+              </div>
             </div>
             <div id="qrReader" class="max-w-sm mx-auto rounded-xl overflow-hidden"></div>
             <div class="mt-3 flex gap-2 max-w-sm mx-auto">
               <input type="text" id="manualQrInput" placeholder="Or enter Booking ID (e.g. BS-2026-1234)"
                 class="flex-1 rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
-              <button type="button" onclick="processCheckIn(document.getElementById('manualQrInput').value)"
-                class="bg-emerald-600 text-white text-xs font-medium px-4 py-2 rounded-xl">
+              <button type="button" id="manualQrActionBtn" onclick="processCheckIn(document.getElementById('manualQrInput').value)"
+                class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-medium px-4 py-2 rounded-xl transition">
                 Check-In
               </button>
             </div>
@@ -588,6 +603,7 @@
               <option value="ALL">All Statuses</option>
               <option value="Pending">Pending</option>
               <option value="Confirmed">Confirmed</option>
+              <option value="Checked-In">Checked-In</option>
               <option value="Completed">Completed</option>
               <option value="Cancelled">Cancelled</option>
             </select>
@@ -607,7 +623,7 @@
                   <th class="py-3 px-4">Booking ID</th>
                   <th class="py-3 px-4">Client</th>
                   <th class="py-3 px-4">Service</th>
-                  <th class="py-3 px-4">Schedule</th>
+                  <th class="py-3 px-4">Schedule & Audit</th>
                   <th class="py-3 px-4">Status</th>
                   <th class="py-3 px-4 text-right">Action</th>
                 </tr>
@@ -909,7 +925,7 @@
           </div>
           <div>
             <p class="font-display font-bold text-slate-900 text-sm">Admin Dashboard & Settings</p>
-            <p class="text-xs text-slate-500 mt-0.5">Manage bookings, QR check-in, operating hours, PIN & password, and service checklists.</p>
+            <p class="text-xs text-slate-500 mt-0.5">Manage bookings, QR check-in/checkout, operating hours, PIN & password, and service checklists.</p>
           </div>
         </button>
 
@@ -1016,6 +1032,8 @@
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtKllJmiIrdDkAx6DejyjU_21-YTnW8thuNN7XF0O_ihXsgSiWpYJvbVo2hT0GDkSwOQ/exec";
     const CUSTOM_TIME_VALUE = "__CUSTOM__";
+    const QR_COOLDOWN_MS = 2500;
+    const CANONICAL_STATUSES = ["Pending", "Confirmed", "Checked-In", "Completed", "Cancelled"];
 
     const BS_KEYS = {
       adminUnlocked: "bs_staff_device_v1",
@@ -1036,6 +1054,31 @@
       openTime: "09:00",
       closeTime: "18:00"
     };
+
+    let qrScanMode = "arrive";
+    let lastScannedCode = "";
+    let lastScannedAt = 0;
+    let isProcessingQrScan = false;
+
+    function setQrScanMode(mode) {
+      qrScanMode = mode === "complete" ? "complete" : "arrive";
+      const arriveBtn = document.getElementById("qrModeArriveBtn");
+      const completeBtn = document.getElementById("qrModeCompleteBtn");
+      const manualBtn = document.getElementById("manualQrActionBtn");
+
+      if (arriveBtn && completeBtn) {
+        if (qrScanMode === "arrive") {
+          arriveBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 text-white transition";
+          completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition";
+        } else {
+          completeBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 text-white transition";
+          arriveBtn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100 transition";
+        }
+      }
+      if (manualBtn) {
+        manualBtn.textContent = qrScanMode === "complete" ? "Complete Visit" : "Check-In";
+      }
+    }
 
     function getOperatingHours() {
       try {
@@ -1075,7 +1118,6 @@
       const openMin = time24ToMinutes(hrs.openTime);
       const closeMin = time24ToMinutes(hrs.closeTime);
       const slots = [];
-      // Generate hourly slots starting from opening time up to 1 hour before closing
       for (let m = openMin; m < closeMin; m += 60) {
         slots.push(minutesTo12HrLabel(m));
       }
@@ -1121,30 +1163,22 @@
       if (!selectEl || !wrapEl) return;
       const isCustom = selectEl.value === CUSTOM_TIME_VALUE;
       wrapEl.classList.toggle("hidden", !isCustom);
-      if (isCustom) {
-        const input = wrapEl.querySelector("input[type='time']");
-        if (input) {
-          input.required = true;
-          input.focus();
-        }
-      } else {
-        const input = wrapEl.querySelector("input[type='time']");
-        if (input) input.required = false;
+      const input = wrapEl.querySelector("input[type='time']");
+      if (input) {
+        input.required = isCustom;
+        if (isCustom) input.focus();
       }
       if (selectId === "preferredTime") updateBookingSummary();
     }
 
     function resolveSelectedTimeValue(selectId, customInputId) {
       const selectEl = document.getElementById(selectId);
-      if (!selectEl) return { ok: false, message: "Please select a preferred time." };
-      if (!selectEl.value) return { ok: false, message: "Please select a preferred time." };
+      if (!selectEl || !selectEl.value) return { ok: false, message: "Please select a preferred time." };
 
       if (selectEl.value === CUSTOM_TIME_VALUE) {
         const customEl = document.getElementById(customInputId);
         const val = customEl ? customEl.value.trim() : "";
-        if (!val) {
-          return { ok: false, message: "Please enter your preferred custom time." };
-        }
+        if (!val) return { ok: false, message: "Please enter your preferred custom time." };
         const hrs = getOperatingHours();
         const chosenMin = time24ToMinutes(val);
         const openMin = time24ToMinutes(hrs.openTime);
@@ -1348,7 +1382,7 @@
       }
     }
 
-    // ==================== SALON-FRIENDLY TIME OPTIONS (PRESETS + CUSTOM TIME) ====================
+    // ==================== SALON-FRIENDLY TIME OPTIONS ====================
     const dateInput = document.getElementById("preferredDate");
     const today = getLocalTodayIso();
     dateInput.setAttribute("min", today);
@@ -1386,77 +1420,24 @@
       customOpt.textContent = "Custom Time (Type exact time, e.g., 1:30 PM)";
       selectEl.appendChild(customOpt);
 
-      // Hide custom wrapper when reloading options
       const wrapId = selectId === "reschedTime" ? "reschedCustomTimeWrap" : "customTimeWrap";
       const wrapEl = document.getElementById(wrapId);
       if (wrapEl) wrapEl.classList.add("hidden");
     }
 
     const DEFAULT_SERVICES_FALLBACK = [
-      {
-        serviceId: "SRV-001",
-        name: "Haircut & Blowdry",
-        price: "₱450",
-        duration: "45 mins",
-        description: "Precision cut tailored to your face shape and hair texture, finished with a smooth blowout."
-      },
-      {
-        serviceId: "SRV-002",
-        name: "Hair Color & Gloss",
-        price: "₱1,800",
-        duration: "90 mins",
-        description: "Rich, luminous salon color with conditioning gloss to keep hair soft, vibrant, and manageable."
-      },
-      {
-        serviceId: "SRV-003",
-        name: "Manicure & Pedicure",
-        price: "₱550",
-        duration: "60 mins",
-        description: "Cuticle care, nail shaping, soothing foot soak, and polish finish for neat hands and feet."
-      },
-      {
-        serviceId: "SRV-004",
-        name: "Keratin Treatment",
-        price: "₱2,500",
-        duration: "120 mins",
-        description: "Smoothing keratin infusion that tames frizz, adds shine, and makes daily styling effortless."
-      },
-      {
-        serviceId: "SRV-005",
-        name: "Facial Glow Therapy",
-        price: "₱950",
-        duration: "60 mins",
-        description: "Gentle cleansing, exfoliation, and hydrating mask to refresh tired skin and boost natural radiance."
-      },
-      {
-        serviceId: "SRV-006",
-        name: "Brow & Lash Lift",
-        price: "₱1,200",
-        duration: "60 mins",
-        description: "Lifted, well-defined lashes and groomed brows for a fresh, awake look without daily extensions."
-      },
-      {
-        serviceId: "SRV-007",
-        name: "Balayage & Highlights",
-        price: "₱3,200",
-        duration: "150 mins",
-        description: "Hand-painted dimension and soft sunlit tones that grow out naturally over time."
-      },
-      {
-        serviceId: "SRV-008",
-        name: "Foot Spa & Massage",
-        price: "₱750",
-        duration: "60 mins",
-        description: "Warm scrub, callus care, and relaxing lower-leg massage to unwind after a long week."
-      }
+      { serviceId: "SRV-001", name: "Haircut & Blowdry", price: "₱450", duration: "45 mins", description: "Precision cut tailored to your face shape and hair texture, finished with a smooth blowout." },
+      { serviceId: "SRV-002", name: "Hair Color & Gloss", price: "₱1,800", duration: "90 mins", description: "Rich, luminous salon color with conditioning gloss to keep hair soft, vibrant, and manageable." },
+      { serviceId: "SRV-003", name: "Manicure & Pedicure", price: "₱550", duration: "60 mins", description: "Cuticle care, nail shaping, soothing foot soak, and polish finish for neat hands and feet." },
+      { serviceId: "SRV-004", name: "Keratin Treatment", price: "₱2,500", duration: "120 mins", description: "Smoothing keratin infusion that tames frizz, adds shine, and makes daily styling effortless." },
+      { serviceId: "SRV-005", name: "Facial Glow Therapy", price: "₱950", duration: "60 mins", description: "Gentle cleansing, exfoliation, and hydrating mask to refresh tired skin and boost natural radiance." },
+      { serviceId: "SRV-006", name: "Brow & Lash Lift", price: "₱1,200", duration: "60 mins", description: "Lifted, well-defined lashes and groomed brows for a fresh, awake look without daily extensions." },
+      { serviceId: "SRV-007", name: "Balayage & Highlights", price: "₱3,200", duration: "150 mins", description: "Hand-painted dimension and soft sunlit tones that grow out naturally over time." },
+      { serviceId: "SRV-008", name: "Foot Spa & Massage", price: "₱750", duration: "60 mins", description: "Warm scrub, callus care, and relaxing lower-leg massage to unwind after a long week." }
     ];
 
     const DEFAULT_BRANCHES_FALLBACK = [
-      {
-        branchId: "BR-MAIN",
-        name: "Main Salon",
-        address: "2F Wellness Plaza, Ortigas Ave."
-      }
+      { branchId: "BR-MAIN", name: "Main Salon", address: "2F Wellness Plaza, Ortigas Ave." }
     ];
 
     const ALL_SERVICE_IDS = [
@@ -1479,10 +1460,9 @@
     ) {
       salonBranchesList = [...DEFAULT_BRANCHES_FALLBACK];
       branchServiceMap = { ...DEFAULT_BRANCH_SERVICES };
-      selectedBranchId = "BR-MAIN";
       localStorage.setItem(BS_KEYS.branches, JSON.stringify(salonBranchesList));
       localStorage.setItem(BS_KEYS.branchServices, JSON.stringify(branchServiceMap));
-      localStorage.setItem(BS_KEYS.selectedBranch, selectedBranchId);
+      localStorage.setItem(BS_KEYS.selectedBranch, "BR-MAIN");
     }
     let selectedBranchId = localStorage.getItem(BS_KEYS.selectedBranch) || (salonBranchesList[0] ? salonBranchesList[0].branchId : "BR-MAIN");
 
@@ -2563,12 +2543,13 @@
       }
 
       listEl.innerHTML = bookings.map((b, idx) => {
-        const isCancelled = b.status === "Cancelled";
-        const isCompleted = b.status === "Completed";
-        const badgeColor = isCancelled
+        const isLocked = b.status === "Checked-In" || b.status === "Completed" || b.status === "Cancelled";
+        const badgeColor = b.status === "Cancelled"
           ? "bg-rose-50 text-rose-700 border-rose-200"
-          : isCompleted
+          : b.status === "Completed"
           ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+          : b.status === "Checked-In"
+          ? "bg-sky-50 text-sky-700 border-sky-200"
           : b.status === "Confirmed"
           ? "bg-brand-50 text-brand-700 border-brand-200"
           : "bg-amber-50 text-amber-700 border-amber-200";
@@ -2583,8 +2564,10 @@
               <h3 class="font-display font-bold text-slate-900 text-base">${escapeHtml(b.service)}</h3>
               <p class="text-sm text-slate-700">📅 <strong>${escapeHtml(formatRegularDate(b.preferredDate))}</strong> · ⏰ <strong>${escapeHtml(formatRegularTime(b.preferredTime))}</strong></p>
               <p class="text-xs text-slate-500">Client: ${escapeHtml(b.fullName)} (${escapeHtml(b.mobileNumber)})</p>
+              ${b.checkedInAt ? `<p class="text-xs text-sky-700">Checked-In: <strong>${escapeHtml(b.checkedInAt)}</strong></p>` : ""}
+              ${b.completedAt ? `<p class="text-xs text-emerald-700">Completed: <strong>${escapeHtml(b.completedAt)}</strong></p>` : ""}
 
-              ${(!isCancelled && !isCompleted) ? `
+              ${!isLocked ? `
                 <div class="pt-2 flex flex-wrap gap-2">
                   <button type="button" onclick="openReschedModal('${escapeHtml(b.bookingId)}', '${escapeHtml(normalizeIsoDate(b.preferredDate))}')"
                     class="bg-white hover:bg-brand-50 text-brand-700 border border-brand-200 text-xs font-medium px-3.5 py-2 rounded-xl transition">
@@ -2595,7 +2578,7 @@
                     Cancel Appointment
                   </button>
                 </div>
-              ` : ""}
+              ` : `<p class="text-[11px] text-slate-400 pt-1">Reschedule & Cancel unavailable once ${escapeHtml(b.status)}.</p>`}
             </div>
 
             <button type="button"
@@ -2761,10 +2744,11 @@
     }
 
     const STATUS_SORT_ORDER = {
-      "Completed": 1,
+      "Checked-In": 1,
       "Pending": 2,
       "Confirmed": 3,
-      "Cancelled": 4
+      "Completed": 4,
+      "Cancelled": 5
     };
 
     function ensureAdminSelectedBranch() {
@@ -2877,11 +2861,13 @@
           <td class="py-3 px-4 text-xs">
             <div class="font-medium text-slate-900">${escapeHtml(formatRegularDate(b.preferredDate))}</div>
             <div class="text-slate-500">${escapeHtml(formatRegularTime(b.preferredTime))}</div>
+            ${b.checkedInAt ? `<div class="text-[11px] text-sky-700">In: ${escapeHtml(b.checkedInAt)}</div>` : ""}
+            ${b.completedAt ? `<div class="text-[11px] text-emerald-700">Out: ${escapeHtml(b.completedAt)}</div>` : ""}
           </td>
           <td class="py-3 px-4">
             <select onchange="updateBookingStatus('${escapeHtml(b.bookingId)}', this.value)"
               class="rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium">
-              ${["Pending", "Confirmed", "Completed", "Cancelled"].map(st =>
+              ${CANONICAL_STATUSES.map(st =>
                 `<option value="${st}" ${b.status === st ? "selected" : ""}>${st}</option>`
               ).join("")}
             </select>
@@ -2981,6 +2967,7 @@
         return;
       }
       container.classList.remove("hidden");
+      setQrScanMode(qrScanMode);
 
       if (window.Html5Qrcode) {
         html5QrInstance = new Html5Qrcode("qrReader");
@@ -2988,7 +2975,6 @@
           { facingMode: "environment" },
           { fps: 10, qrbox: { width: 220, height: 220 } },
           (decodedText) => {
-            stopQrScanner();
             processCheckIn(decodedText.trim());
           }
         ).catch(() => {});
@@ -3003,8 +2989,22 @@
       }
     }
 
-    async function processCheckIn(bookingId) {
-      if (!bookingId) return;
+    async function processCheckIn(bookingId, forceComplete = false) {
+      const cleanId = String(bookingId || "").trim();
+      if (!cleanId || isProcessingQrScan) return;
+
+      const now = Date.now();
+      const scanKey = `${qrScanMode}:${cleanId.toUpperCase()}`;
+      if (!forceComplete && scanKey === lastScannedCode && (now - lastScannedAt) < QR_COOLDOWN_MS) {
+        const fb = document.getElementById("qrScannerFeedback");
+        if (fb) fb.textContent = `Duplicate scan ignored (${cleanId}) — cooldown active.`;
+        return;
+      }
+
+      lastScannedCode = scanKey;
+      lastScannedAt = now;
+      isProcessingQrScan = true;
+
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL, {
           method: "POST",
@@ -3012,18 +3012,32 @@
           body: JSON.stringify({
             action: "checkin",
             pin: adminPinSession,
-            bookingId: bookingId
+            bookingId: cleanId,
+            mode: qrScanMode,
+            forceComplete: Boolean(forceComplete)
           })
         });
         const data = await res.json();
+
+        if (data.status === "confirm_required" && !forceComplete) {
+          const ok = confirm(`⚠️ ${data.message}\nClient: ${data.booking?.fullName || cleanId}`);
+          isProcessingQrScan = false;
+          if (ok) return processCheckIn(cleanId, true);
+          return;
+        }
+
         if (data.status === "success") {
-          alert(`✅ ${data.message}\nClient: ${data.booking.fullName}\nService: ${data.booking.service}`);
+          alert(`✅ ${data.message}\nClient: ${data.booking.fullName}\nStatus: ${data.booking.status}`);
           loadAdminBookings();
+        } else if (data.status === "warning") {
+          alert(`⚠️ ${data.message}\nClient: ${data.booking?.fullName || cleanId}`);
         } else {
-          alert(`⚠️ ${data.message}`);
+          alert(`❌ ${data.message || "QR check-in failed."}`);
         }
       } catch (err) {
         alert("Check-in error.");
+      } finally {
+        isProcessingQrScan = false;
       }
     }
 
@@ -3202,7 +3216,6 @@
         }
       }
 
-      // Save Operating Hours locally & update UI immediately
       const updatedHours = { daysLabel, openTime, closeTime };
       localStorage.setItem(BS_KEYS.operatingHours, JSON.stringify(updatedHours));
       applyOperatingHoursUI();
@@ -3218,7 +3231,6 @@
       try {
         await syncBranchesToBackend();
 
-        // Sync operating hours to backend if supported
         if (isApiConfigured() && navigator.onLine && adminPinSession) {
           try {
             await fetch(GOOGLE_SCRIPT_URL, {
