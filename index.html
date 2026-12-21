@@ -1,3 +1,5 @@
+<!-- VERSION: v4.2 | Base: index_v4.1.html | Updated: 2026-12-21 -->
+
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -1030,6 +1032,7 @@
   </footer>
 
   <script>
+    const APP_VERSION = "v4.2";
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxtKllJmiIrdDkAx6DejyjU_21-YTnW8thuNN7XF0O_ihXsgSiWpYJvbVo2hT0GDkSwOQ/exec";
     const CUSTOM_TIME_VALUE = "__CUSTOM__";
     const QR_COOLDOWN_MS = 2500;
@@ -2989,12 +2992,22 @@
       }
     }
 
+    function buildAlreadyCheckedInPrompt(booking, fallbackMsg) {
+      const clientName = booking?.fullName || "Client";
+      const checkedInAt = booking?.checkedInAt ? ` at ${booking.checkedInAt}` : "";
+      const cleanMsg = String(fallbackMsg || "").trim();
+      const headerLine = cleanMsg && !/^already checked[- ]?in\.?$/i.test(cleanMsg)
+        ? cleanMsg
+        : `Already checked in${checkedInAt}.`;
+      return `⚠️ ${headerLine}\nClient: ${clientName}\n\nMark this visit as Completed instead?`;
+    }
+
     async function processCheckIn(bookingId, forceComplete = false) {
       const cleanId = String(bookingId || "").trim();
       if (!cleanId || isProcessingQrScan) return;
 
       const now = Date.now();
-      const scanKey = `${qrScanMode}:${cleanId.toUpperCase()}`;
+      const scanKey = `${forceComplete ? "complete" : qrScanMode}:${cleanId.toUpperCase()}`;
       if (!forceComplete && scanKey === lastScannedCode && (now - lastScannedAt) < QR_COOLDOWN_MS) {
         const fb = document.getElementById("qrScannerFeedback");
         if (fb) fb.textContent = `Duplicate scan ignored (${cleanId}) — cooldown active.`;
@@ -3004,6 +3017,7 @@
       lastScannedCode = scanKey;
       lastScannedAt = now;
       isProcessingQrScan = true;
+      const activeMode = forceComplete ? "complete" : qrScanMode;
 
       try {
         const res = await fetch(GOOGLE_SCRIPT_URL, {
@@ -3013,24 +3027,45 @@
             action: "checkin",
             pin: adminPinSession,
             bookingId: cleanId,
-            mode: qrScanMode,
+            mode: activeMode,
             forceComplete: Boolean(forceComplete)
           })
         });
         const data = await res.json();
 
         if (data.status === "confirm_required" && !forceComplete) {
-          const ok = confirm(`⚠️ ${data.message}\nClient: ${data.booking?.fullName || cleanId}`);
+          const booking = data.booking || {};
+          const promptMsg = booking.status === "Checked-In"
+            ? buildAlreadyCheckedInPrompt(booking, data.message)
+            : `⚠️ ${data.message || "Client is not checked-in yet."}\nClient: ${booking.fullName || cleanId}\n\nMark this visit as Completed instead?`;
+          const ok = confirm(promptMsg);
           isProcessingQrScan = false;
-          if (ok) return processCheckIn(cleanId, true);
+          if (ok) {
+            setQrScanMode("complete");
+            return processCheckIn(cleanId, true);
+          }
+          return;
+        }
+
+        if (data.status === "warning") {
+          const booking = data.booking || {};
+          const msg = String(data.message || "Already checked in.");
+          if ((booking.status === "Checked-In" || /checked[- ]?in/i.test(msg)) && booking.status !== "Completed") {
+            const ok = confirm(buildAlreadyCheckedInPrompt(booking, msg));
+            isProcessingQrScan = false;
+            if (ok) {
+              setQrScanMode("complete");
+              return processCheckIn(cleanId, true);
+            }
+            return;
+          }
+          alert(`⚠️ ${msg}\nClient: ${booking.fullName || cleanId}`);
           return;
         }
 
         if (data.status === "success") {
           alert(`✅ ${data.message}\nClient: ${data.booking.fullName}\nStatus: ${data.booking.status}`);
           loadAdminBookings();
-        } else if (data.status === "warning") {
-          alert(`⚠️ ${data.message}\nClient: ${data.booking?.fullName || cleanId}`);
         } else {
           alert(`❌ ${data.message || "QR check-in failed."}`);
         }
